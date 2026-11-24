@@ -89,3 +89,4 @@ Building intelligent applications with **Generative AI, LLMs, RAG pipelines, and
 
 ✨ *Always learning, building, and exploring the possibilities of AI.*
 
+![Profile Views](https://komarev.com/ghpvc/?username=AryaLolusare2712&label=Profile%20Views&color=0e75b6&style=flat)
