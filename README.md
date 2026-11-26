@@ -1,5 +1,17 @@
 # 👋 Hey, I'm Arya Lolusare
 
+## Installation
+
+This is a GitHub profile repository. Clone it only if you want to preview or customise the profile locally:
+
+```bash
+git clone https://github.com/AryaLolusare2712/AryaLolusare2712.git
+```
+
+## Project contribution
+
+Provides a concise entry point to Arya Lolusare's skills, experience, featured work, and project repositories.
+
 ## Profile architecture
 
 ```mermaid
