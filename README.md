@@ -1,5 +1,15 @@
 # 👋 Hey, I'm Arya Lolusare
 
+## Profile architecture
+
+```mermaid
+flowchart LR
+  V[Profile visitor] --> P[GitHub profile README]
+  P --> S[Skills and experience]
+  P --> W[Featured work]
+  W --> R[Project repositories]
+```
+
 ### 🤖 GenAI & LLM Engineer | ⚙️ Backend Developer | 🎓 Final-Year B.Tech IT Student
 
 Building intelligent applications with **Generative AI, LLMs, RAG pipelines, and multi-agent systems.** Passionate about developing practical AI solutions and scalable backend systems.
