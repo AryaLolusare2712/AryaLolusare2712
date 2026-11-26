@@ -1,27 +1,5 @@
 # 👋 Hey, I'm Arya Lolusare
 
-## Installation
-
-This is a GitHub profile repository. Clone it only if you want to preview or customise the profile locally:
-
-```bash
-git clone https://github.com/AryaLolusare2712/AryaLolusare2712.git
-```
-
-## Project contribution
-
-Provides a concise entry point to Arya Lolusare's skills, experience, featured work, and project repositories.
-
-## Profile architecture
-
-```mermaid
-flowchart LR
-  V[Profile visitor] --> P[GitHub profile README]
-  P --> S[Skills and experience]
-  P --> W[Featured work]
-  W --> R[Project repositories]
-```
-
 ### 🤖 GenAI & LLM Engineer | ⚙️ Backend Developer | 🎓 Final-Year B.Tech IT Student
 
 Building intelligent applications with **Generative AI, LLMs, RAG pipelines, and multi-agent systems.** Passionate about developing practical AI solutions and scalable backend systems.
