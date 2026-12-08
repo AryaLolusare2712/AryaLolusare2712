@@ -57,7 +57,7 @@ Building intelligent applications with **Generative AI, LLMs, RAG pipelines, and
 ## 📊 GitHub Statistics
 
 <p align="center">
-  <img src="https://github-stats-extended.vercel.app/api?username=AryaLolusare2712&show_icons=true&theme=tokyonight&hide_border=true&cache_seconds=1800" height="165" />
+  <img src="https://github-stats-extended.vercel.app/api?username=AryaLolusare2712&show_icons=true&theme=tokyonight&hide_border=true&cache_seconds=1200" height="165" />
   <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=AryaLolusare2712&layout=compact&theme=tokyonight&hide_border=true" height="165" />
 </p>
 
