@@ -9,7 +9,8 @@ from pathlib import Path
 USER = "AryaLolusare2712"
 QUERY = """query($login:String!, $after:String, $prs:String!, $issues:String!) {
   user(login:$login) {
-    contributionsCollection { totalCommitContributions totalRepositoriesWithContributedCommits }
+    followers { totalCount }
+    contributionsCollection { totalCommitContributions totalPullRequestReviewContributions totalRepositoriesWithContributedCommits }
     repositories(first:100, after:$after, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC) {
       pageInfo { hasNextPage endCursor }
       nodes { stargazerCount languages(first:20, orderBy:{field:SIZE,direction:DESC}) {
@@ -48,16 +49,30 @@ def frame(title, body):
             text(24, 32, title, 19, '#70a5fd') + body + '</svg>\n')
 
 
-def stats_card(rows, pull_requests):
+def calculate_rank(commits, prs, issues, reviews, stars, followers):
+    # Based on github-readme-stats' public ranking formula. This is an estimate,
+    # not a rank awarded by GitHub. Reviews are limited to the past year.
+    # https://github.com/anuraghazra/github-readme-stats/blob/master/src/calculateRank.js
+    exp = lambda value, median: 1 - 2 ** (-value / median)
+    log = lambda value, median: value / (value + median)
+    score = (2 * exp(commits, 250) + 3 * exp(prs, 50) + exp(issues, 25) +
+             exp(reviews, 2) + 4 * log(stars, 50) + log(followers, 10)) / 12
+    percentile = 100 * (1 - score)
+    levels = [(1, 'S'), (12.5, 'A+'), (25, 'A'), (37.5, 'A-'), (50, 'B+'),
+              (62.5, 'B'), (75, 'B-'), (87.5, 'C+'), (100, 'C')]
+    return next(level for threshold, level in levels if percentile <= threshold), score
+
+
+def stats_card(rows, rank, score):
     icons = ['☆', '◇', '⑂', 'ⓘ', '▣']
     body = ''.join(text(24, 67 + i * 29, icons[i], 20, '#bb9af7') +
                    text(52, 67 + i * 29, label + ':', 13, '#38d8c0') +
                    text(266, 67 + i * 29, value, 13, '#c0caf5')
                    for i, (label, value) in enumerate(rows))
-    body += ('<circle cx="381" cy="109" r="43" fill="none" stroke="#2b3954" stroke-width="6"/>'
-             '<path d="M381 66 A43 43 0 0 1 423 99" fill="none" stroke="#70a5fd" stroke-width="6" stroke-linecap="round"/>' +
-             f'<text x="381" y="108" text-anchor="middle" fill="#38d8c0" font-family="Arial,sans-serif" font-weight="bold" font-size="25">{pull_requests}</text>' +
-             '<text x="381" y="128" text-anchor="middle" fill="#c0caf5" font-family="Arial,sans-serif" font-size="12">pull requests</text>')
+    circumference = 2 * 3.141592653589793 * 43
+    body += ('<circle cx="381" cy="109" r="43" fill="none" stroke="#2b3954" stroke-width="6"/>' +
+             f'<circle cx="381" cy="109" r="43" fill="none" stroke="#70a5fd" stroke-width="6" stroke-linecap="round" transform="rotate(-90 381 109)" stroke-dasharray="{circumference * score:.2f} {circumference:.2f}"/>' +
+             f'<text x="381" y="117" text-anchor="middle" fill="#38d8c0" font-family="Arial,sans-serif" font-weight="bold" font-size="25">{html.escape(rank)}</text>')
     return frame("Arya Lolusare's GitHub Stats", body)
 
 
@@ -102,7 +117,10 @@ def main():
                  key=lambda item: item[1], reverse=True)
     output = Path('stats')
     output.mkdir(exist_ok=True)
-    (output / 'github-stats.svg').write_text(stats_card(stats, first['prs']['issueCount']), encoding='utf-8')
+    rank, score = calculate_rank(contributions['totalCommitContributions'], first['prs']['issueCount'],
+                                 first['issues']['issueCount'], contributions['totalPullRequestReviewContributions'],
+                                 stars, first['user']['followers']['totalCount'])
+    (output / 'github-stats.svg').write_text(stats_card(stats, rank, score), encoding='utf-8')
     (output / 'top-languages.svg').write_text(languages_card(top), encoding='utf-8')
     print('Stats generated at', datetime.now(timezone.utc).isoformat())
 
