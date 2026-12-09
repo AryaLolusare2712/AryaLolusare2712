@@ -43,7 +43,6 @@ Building intelligent applications with **Generative AI, LLMs, RAG pipelines, and
   <img src="https://img.shields.io/badge/NLP-8A2BE2?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Deep%20Learning-FF6F00?style=for-the-badge" />
   <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" />
 </p>
 
 ### 🛠️ Tools & Deployment
