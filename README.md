@@ -66,7 +66,7 @@ Building intelligent applications with **Generative AI, LLMs, RAG pipelines, and
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=AryaLolusare2712&theme=tokyonight&hide_border=true" />
+  <img src="stats/streak.svg" alt="GitHub contribution streak" />
 </p>
 
 

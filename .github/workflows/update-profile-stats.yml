@@ -25,6 +25,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add stats/github-stats.svg stats/top-languages.svg
+          if [ -f stats/streak.svg ]; then git add stats/streak.svg; fi
           if ! git diff --cached --quiet; then
             git commit -m 'Update profile statistics'
             git push

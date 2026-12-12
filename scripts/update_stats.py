@@ -3,10 +3,13 @@ import html
 import json
 import os
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
 USER = "AryaLolusare2712"
+STREAK_URL = ("https://streak-stats.demolab.com?user=" + USER +
+              "&theme=tokyonight&hide_border=true")
 QUERY = """query($login:String!, $after:String, $prs:String!, $issues:String!) {
   user(login:$login) {
     followers { totalCount }
@@ -92,6 +95,20 @@ def languages_card(languages):
     return frame('Most Used Languages', body)
 
 
+def update_streak(output):
+    """Save a valid streak SVG; retain the previous card on service failure."""
+    try:
+        request = urllib.request.Request(STREAK_URL, headers={'User-Agent': 'profile-stats-workflow'})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = response.read(1_000_001)
+        if len(data) > 1_000_000 or ET.fromstring(data).tag != '{http://www.w3.org/2000/svg}svg':
+            raise ValueError('Streak service did not return a valid SVG')
+        (output / 'streak.svg').write_bytes(data)
+        print('Streak card updated')
+    except Exception as exc:
+        print(f'Warning: streak card not updated: {exc}')
+
+
 def main():
     data = query()
     first = data
@@ -122,6 +139,7 @@ def main():
                                  stars, first['user']['followers']['totalCount'])
     (output / 'github-stats.svg').write_text(stats_card(stats, rank, score), encoding='utf-8')
     (output / 'top-languages.svg').write_text(languages_card(top), encoding='utf-8')
+    update_streak(output)
     print('Stats generated at', datetime.now(timezone.utc).isoformat())
 
 
